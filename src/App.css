@@ -19,6 +19,12 @@ button {
 .app-shell {
   min-height: 100vh;
   padding: 48px 20px;
+  /* Respect the iPhone notch / home indicator when running as an
+     installed standalone PWA (display: standalone / fullscreen). */
+  padding-top: max(48px, env(safe-area-inset-top));
+  padding-bottom: max(48px, env(safe-area-inset-bottom));
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
 }
 
 .task-app {
